@@ -1,6 +1,6 @@
 package com.ossiel.pacientes.utils;
 
-import com.ossiel.pacientes.exceptions.DatoInvalidoException;
+import com.ossiel.commons.exceptions.DatoInvalidoException;
 
 import java.math.BigDecimal;
 

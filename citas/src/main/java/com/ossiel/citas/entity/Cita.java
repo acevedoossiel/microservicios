@@ -29,7 +29,7 @@ public class Cita {
     @Column(name = "ID_PACIENTE", nullable = false)
     private Long idPaciente;
 
-    @Column(name =" ID_MEDICO", nullable = false)
+    @Column(name ="ID_MEDICO", nullable = false)
     private Long idMedico;
 
     @Column(name = "FECHA_CITA", nullable = false)
@@ -75,10 +75,18 @@ public class Cita {
 
     private void validarEliminacionPermitida(){
         validarNoEliminado();
+        if (!estadoCita.isEliminable())
+            throw new ConflictoException(
+                    "La cita con estado " + estadoCita + "no puede eliminarse"
+            );
     }
 
-    private void validarActualizacionPermitida(){
+    private void validarActualizacionPermitida() {
         validarNoEliminado();
+        if (!estadoCita.isActualizable())
+            throw new ConflictoException(
+                    "La cita con estado " + estadoCita + " no puede actualizarse"
+            );
     }
 
     public void actualizar(
@@ -99,6 +107,11 @@ public class Cita {
 
         if (nuevoEstado == null)
             throw new DatoInvalidoException("El nuevo estado de la cita es requerido");
+
+        if (!estadoCita.puedeCambiarA(nuevoEstado))
+            throw new ConflictoException("La cita con estado "
+                    + estadoCita + " solo puede a cambiar a "
+                    + estadoCita.puedeCambiar());
 
         this.estadoCita = nuevoEstado;
     }

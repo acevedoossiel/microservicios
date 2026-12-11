@@ -6,4 +6,6 @@ import com.ossiel.commons.service.CrudService;
 
 public interface CitaService extends CrudService<CitaRequest, CitaResponse> {
     void actualizarEstadoCita(Long idCita, Long idEstadoCita);
+    boolean pacienteTieneCitasActivas(Long idPaciente);
+    boolean medicoTieneCitasActivas(Long idMedico);
 }

@@ -1,4 +1,4 @@
-package com.ossiel.pacientes.exceptions;
+package com.ossiel.auth.exceptions;
 
 public class DatoInvalidoException extends RuntimeException {
     public DatoInvalidoException(String message) {

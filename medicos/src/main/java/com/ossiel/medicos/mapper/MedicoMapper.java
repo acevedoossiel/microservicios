@@ -35,7 +35,7 @@ public class MedicoMapper implements CommonMapper<MedicoRequest, MedicoResponse,
                 entidad.getTelefono(),
                 entidad.getCedulaProfesional(),
                 entidad.getEspecialidad().getDescripcion(),
-                entidad.getDisponibilidad(). getDescripcion(),
+                entidad.getDisponibilidad().getDescripcion(),
                 entidad.getDisponibilidad().getCodigo()
         );
     }

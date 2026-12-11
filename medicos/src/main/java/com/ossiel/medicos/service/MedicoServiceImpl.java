@@ -22,7 +22,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 @Slf4j
-public class MedicoServiceImpl implements MedicoService{
+public class MedicoServiceImpl implements MedicoService {
 
     private final MedicoRepository medicoRepository;
     private final MedicoMapper medicoMapper;
@@ -48,7 +48,7 @@ public class MedicoServiceImpl implements MedicoService{
         log.info("Buscando medico sin estado con id: {}", id);
         return medicoMapper.entidadAResponse(medicoRepository.findById(id).orElseThrow(
                 () -> new RecursoNoEncontradoException(
-                        "Medico sin estado no encontrado con id: "+ id)));
+                        "Medico sin estado no encontrado con id: " + id)));
     }
 
     @Override
@@ -62,7 +62,7 @@ public class MedicoServiceImpl implements MedicoService{
         medicoRepository.saveAndFlush(medico);
 
         log.info("Nuevo medico registrado: {}", medico.obtenerNombreCompleto());
-        return  medicoMapper.entidadAResponse(medico);
+        return medicoMapper.entidadAResponse(medico);
     }
 
     @Override
@@ -114,7 +114,7 @@ public class MedicoServiceImpl implements MedicoService{
 
     }
 
-    private Medico obtenerMedicoActivoPorId(Long id){
+    private Medico obtenerMedicoActivoPorId(Long id) {
         log.info("Buscando medico activo con id: {}", id);
 
         return medicoRepository.findByIdAndEstadoRegistro(id, EstadoRegistro.ACTIVO)
@@ -123,7 +123,7 @@ public class MedicoServiceImpl implements MedicoService{
                 ));
     }
 
-    private void validarDatosUnicos(MedicoRequest request){
+    private void validarDatosUnicos(MedicoRequest request) {
         log.info("Validando email unico");
 
         if (medicoRepository.existsByEmailIgnoreCaseAndEstadoRegistro(
@@ -132,17 +132,18 @@ public class MedicoServiceImpl implements MedicoService{
 
         log.info("Validando telefono unico");
 
-        if(medicoRepository.existsByTelefonoAndEstadoRegistro(
+        if (medicoRepository.existsByTelefonoAndEstadoRegistro(
                 request.telefono().trim(), EstadoRegistro.ACTIVO
         )) throw new ConflictoException("Ya existe un medico activo registrado con el telefono: " + request.telefono());
 
         log.info("Validadno cédula profesional unica");
         if (medicoRepository.existsByCedulaProfesionalIgnoreCaseAndEstadoRegistro(
                 request.cedulaProfesional().trim(), EstadoRegistro.ACTIVO
-        )) throw new ConflictoException("Ya existe un medico activo registrado con la cédula profesional: " + request.cedulaProfesional());
+        ))
+            throw new ConflictoException("Ya existe un medico activo registrado con la cédula profesional: " + request.cedulaProfesional());
     }
 
-    private void validarCambiosUnicos(MedicoRequest request, Long id){
+    private void validarCambiosUnicos(MedicoRequest request, Long id) {
         log.info("Validando cambio en email unico");
 
         if (medicoRepository.existsByEmailIgnoreCaseAndEstadoRegistroAndIdNot(
@@ -153,13 +154,14 @@ public class MedicoServiceImpl implements MedicoService{
 
         log.info("Validando cambio en telefono unico");
 
-        if(medicoRepository.existsByTelefonoAndEstadoRegistroAndIdNot(
+        if (medicoRepository.existsByTelefonoAndEstadoRegistroAndIdNot(
                 request.telefono().trim(), EstadoRegistro.ACTIVO, id
         )) throw new ConflictoException("Ya existe un medico activo registrado con el telefono: " + request.telefono());
 
         log.info("Validando cambio en cédula profesional unica");
         if (medicoRepository.existsByCedulaProfesionalIgnoreCaseAndEstadoRegistroAndIdNot(
                 request.cedulaProfesional().trim(), EstadoRegistro.ACTIVO, id
-        )) throw new ConflictoException("Ya existe un medico activo registrado con la cédula profesional: " + request.cedulaProfesional());
+        ))
+            throw new ConflictoException("Ya existe un medico activo registrado con la cédula profesional: " + request.cedulaProfesional());
     }
 }

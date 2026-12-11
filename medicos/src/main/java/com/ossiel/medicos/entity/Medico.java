@@ -16,8 +16,10 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "MEDICOS")
-@AllArgsConstructor @NoArgsConstructor
-@Builder @Getter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Getter
 public class Medico {
 
     @Id
@@ -59,7 +61,7 @@ public class Medico {
     private EstadoRegistro estadoRegistro;
 
 
-    public String obtenerNombreCompleto(){
+    public String obtenerNombreCompleto() {
         return String.join(" ",
                 this.getNombre(),
                 this.getApellidoPaterno(),
@@ -68,7 +70,7 @@ public class Medico {
 
     public static void validarDatos(String nombre, String apellidoPaterno, String apellidoMaterno,
                                     Short edad, String email, String telefono,
-                                    String cedulaProfesional){
+                                    String cedulaProfesional) {
         StringCustomUtils.validarTamanio(nombre, 1, 50, "El nombre es requerido y debe contener entre 1 y 50 caracetres");
         StringCustomUtils.validarTamanio(apellidoPaterno, 1, 50, "El apellido paterno es requerido y debe contener entre 1 y 50 caracteres");
         StringCustomUtils.validarTamanio(apellidoMaterno, 1, 50, "El apellido materno es requerido y debe contener entre 1 y 50 caracteres");
@@ -76,40 +78,40 @@ public class Medico {
         StringCustomUtils.validarTamanio(telefono, 10, 10, "El telefono es requerido y debe contener exactamente 10 digitos(0-9)");
         StringCustomUtils.validarTamanio(cedulaProfesional, 12, 12, "La cédula profesional es requerida y debe contener exactamente 12 caracteres");
 
-        ValoresNumericosUtils.validarRangoShort(edad, (short)18, (short)100,
+        ValoresNumericosUtils.validarRangoShort(edad, (short) 18, (short) 100,
                 "La edad es requerida y debe de tener entre 18 y 100 años");
     }
 
-    private void validarNoEliminado(){
+    private void validarNoEliminado() {
         if (this.estadoRegistro == EstadoRegistro.ELIMINADO)
             throw new ConflictoException("El medico ya esta eliminado");
     }
 
-    public void eliminar(){
+    public void eliminar() {
         validarNoEliminado();
-        this.estadoRegistro= EstadoRegistro.ELIMINADO;
+        this.estadoRegistro = EstadoRegistro.ELIMINADO;
     }
 
-    public void actualizarEspecialidad(EspecialidadMedico especialidad){
+    public void actualizarEspecialidad(EspecialidadMedico especialidad) {
         validarNoEliminado();
-        if (especialidad==null){
+        if (especialidad == null) {
             throw new DatoInvalidoException("La especialidad es requerida");
         }
         this.especialidad = especialidad;
     }
 
 
-    public void actualizarDisponibilidad(DisponibilidadMedico disponibilidad){
+    public void actualizarDisponibilidad(DisponibilidadMedico disponibilidad) {
         validarNoEliminado();
 
-        if(disponibilidad == null)
+        if (disponibilidad == null)
             throw new DatoInvalidoException("La disponibilidad es requerida");
         this.disponibilidad = disponibilidad;
     }
 
     public void actualizar(String nombre, String apellidoPaterno, String apellidoMaterno,
                            Short edad, String email, String telefono,
-                           String cedulaProfesional, EspecialidadMedico especialidad){
+                           String cedulaProfesional, EspecialidadMedico especialidad) {
         validarNoEliminado();
         validarDatos(
                 nombre, apellidoPaterno, apellidoMaterno,
@@ -117,21 +119,21 @@ public class Medico {
         );
 
         actualizarEspecialidad(especialidad);
-        this.nombre= nombre.trim();
+        this.nombre = nombre.trim();
         this.apellidoPaterno = apellidoPaterno.trim();
         this.apellidoMaterno = apellidoMaterno.trim();
         this.edad = edad;
         this.email = email.trim().toLowerCase();
-        this.telefono= telefono.trim();
-        this.cedulaProfesional= cedulaProfesional.trim();
+        this.telefono = telefono.trim();
+        this.cedulaProfesional = cedulaProfesional.trim();
     }
 
     public static Medico crear(String nombre, String apellidoPaterno, String apellidoMaterno,
                                Short edad, String email, String telefono,
-                               String cedulaProfesional){
+                               String cedulaProfesional) {
         validarDatos(
                 nombre, apellidoPaterno, apellidoMaterno,
-                edad, email, telefono,cedulaProfesional
+                edad, email, telefono, cedulaProfesional
         );
 
         return Medico.builder()
