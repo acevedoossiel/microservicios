@@ -19,8 +19,8 @@ public enum DisponibilidadMedico {
 
     private final String descripcion;
 
-    public static DisponibilidadMedico obtenerDisponibilidadPorCodigo(Long codigo){
-        for (DisponibilidadMedico d: values()){
+    public static DisponibilidadMedico obtenerDisponibilidadPorCodigo(Long codigo) {
+        for (DisponibilidadMedico d : values()) {
             if (Objects.equals(d.codigo, codigo))
                 return d;
         }

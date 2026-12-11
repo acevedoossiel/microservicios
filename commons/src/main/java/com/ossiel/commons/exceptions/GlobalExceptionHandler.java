@@ -102,7 +102,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler({ServicioNoDisponibleException.class, RetryableException.class})
-    public ProblemDetail handleServicioNoDisponible(Exception e){
+    public ProblemDetail handleServicioNoDisponible(Exception e) {
         log.error("Servicio remoto no disponible", e);
         return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE,
                 "Un servicio requerido no esta disponible, Intente más tarde");

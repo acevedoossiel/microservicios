@@ -29,9 +29,9 @@ public enum EspecialidadMedico {
     private final Long codigo;
     private final String descripcion;
 
-    public static EspecialidadMedico obtenerEspecialidadPorCodigo(Long codigo){
-        for (EspecialidadMedico e: values()){
-            if (Objects.equals(e.codigo, codigo )){
+    public static EspecialidadMedico obtenerEspecialidadPorCodigo(Long codigo) {
+        for (EspecialidadMedico e : values()) {
+            if (Objects.equals(e.codigo, codigo)) {
                 return e;
             }
         }

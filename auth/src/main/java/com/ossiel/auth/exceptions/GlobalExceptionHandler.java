@@ -1,10 +1,12 @@
-package com.ossiel.pacientes.exceptions;
+package com.ossiel.auth.exceptions;
 
-import com.ossiel.pacientes.exceptions.RecursoNoEncontradoException;
+//import com.ossiel.escuela.exceptions.RecursoNoEncontradoException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSourceResolvable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -41,12 +43,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
 
-    // 409: EntidadRelacionada (relación existente entre registros)
-    @ExceptionHandler(EntidadRelacionadaException.class)
-    public ProblemDetail handleEntidadRelacionada(EntidadRelacionadaException e) {
-        log.warn("Relación encontrada: {}", e.getMessage());
-        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
-    }
+//    // 409: EntidadRelacionada (relación existente entre registros)
+//    @ExceptionHandler(EntidadRelacionadaException.class)
+//    public ProblemDetail handleEntidadRelacionada(EntidadRelacionadaException e) {
+//        log.warn("Relación encontrada: {}", e.getMessage());
+//        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+//    }
 
     // 409: la base de datos rechazó el dato (unique, foreign key...)
     @ExceptionHandler(DataIntegrityViolationException.class)
@@ -54,6 +56,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         log.warn("Integridad de datos: {}", e.getMostSpecificCause().getMessage());
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
                 "La operación viola una restricción de datos (duplicado o registro en uso).");
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ProblemDetail handleCredenciales(BadCredentialsException e) {
+        log.warn("Login fallido: {}", e.getMessage());
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Credenciales invalidas");
+    }
+
+    @ExceptionHandler(UsernameNotFoundException.class)
+    public ProblemDetail handleUsernameNotFoundException(UsernameNotFoundException e) {
+        log.warn("Usuario no encontrado: {}", e.getMessage());
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
     // ---------- Validaciones (sobrescriben a la clase base) ----------
@@ -100,6 +114,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         pd.setProperty("errores", errores);
         return pd;
     }
+
+//    @ExceptionHandler({ServicioNoDisponibleException.class, RetryableException.class})
+//    public ProblemDetail handleServicioNoDisponible(Exception e){
+//        log.error("Servicio remoto no disponible", e);
+//        return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE,
+//                "Un servicio requerido no esta disponible, Intente más tarde");
+//    }
 
     // ---------- Red de seguridad ----------
 

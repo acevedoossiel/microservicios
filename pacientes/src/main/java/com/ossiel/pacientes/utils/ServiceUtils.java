@@ -1,6 +1,6 @@
 package com.ossiel.pacientes.utils;
 
-import com.ossiel.pacientes.exceptions.RecursoNoEncontradoException;
+import com.ossiel.commons.exceptions.RecursoNoEncontradoException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.jpa.repository.JpaRepository;
 

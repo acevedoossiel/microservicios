@@ -12,7 +12,10 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Positive;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @Tag(name = "API Medicos", description = "Metodos para la gestion de medicos")
@@ -26,11 +29,11 @@ public class MedicoController extends CrudController<MedicoRequest, MedicoRespon
     @Operation(summary = "Obtener medico por id sin importar el estado del registro")
     @ApiResponse(responseCode = "200", description = "Medico sin estado encontrado")
     @ApiResponse(responseCode = "404", description = "El medico sin estado no existe",
-    content = @Content(mediaType = "application/problem+json",
-    schema = @Schema(implementation = ProblemaDoc.class)))
+            content = @Content(mediaType = "application/problem+json",
+                    schema = @Schema(implementation = ProblemaDoc.class)))
     public ResponseEntity<MedicoResponse> obtenerMedicoPorIdSinEstado(
             @PathVariable @Positive(message = "El id debe ser positivo") Long id
-    ){
+    ) {
         return ResponseEntity.ok(service.obtenerMedicoPorIdSinEstado(id));
     }
 
@@ -44,7 +47,7 @@ public class MedicoController extends CrudController<MedicoRequest, MedicoRespon
                     schema = @Schema(implementation = ProblemaDoc.class)))
     public ResponseEntity<Void> actualizarDisponibilidadMedico(
             @PathVariable @Positive(message = "El idMedico debe ser positivo") Long idMedico,
-            @PathVariable @Positive(message = "El idDisponibilidad debe ser positivo") Long idDisponibilidad){
+            @PathVariable @Positive(message = "El idDisponibilidad debe ser positivo") Long idDisponibilidad) {
         service.actualizarDisponibilidadMedico(idMedico, idDisponibilidad);
         return ResponseEntity.noContent().build();
     }

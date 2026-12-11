@@ -40,14 +40,15 @@ public record MedicoRequest(
         String telefono,
 
         @Schema(description = "Cédula profesional del médico. Debe contener exactamente 12 caracteres",
-        example = "123456789102", minLength = 12, maxLength = 12)
+                example = "123456789102", minLength = 12, maxLength = 12)
         @NotBlank(message = "La cédula profesional es requerida")
         @Size(min = 12, max = 12, message = "La cédula profesional debe tener exactamente 12 caracteres")
         String cedulaProfesional,
 
         @Schema(description = "Identificador de la especialidad médica asociada al médico",
-        example = "5", minimum = "1")
+                example = "5", minimum = "1")
         @NotNull(message = "El id de la especialidad es requerido")
         @Positive(message = "El id de la especialidad debe de ser positivo")
         Long idEspecialidad
-){}
+) {
+}

@@ -27,15 +27,15 @@ public class ValoresNumericosUtils {
             throw new DatoInvalidoException(mensaje);
     }
 
-    public static void validarLongPositivo(Long numero, String mensaje){
-        validarNumeroRequerido(numero,mensaje);
+    public static void validarLongPositivo(Long numero, String mensaje) {
+        validarNumeroRequerido(numero, mensaje);
 
         if (numero < 0)
-            throw  new DatoInvalidoException(mensaje);
+            throw new DatoInvalidoException(mensaje);
     }
 
-    public static void validarRangoShort(Short numero, short min, short max, String mensaje){
-        validarNumeroRequerido(numero,mensaje);
+    public static void validarRangoShort(Short numero, short min, short max, String mensaje) {
+        validarNumeroRequerido(numero, mensaje);
         if (numero < min || numero > max)
             throw new DatoInvalidoException(mensaje);
     }

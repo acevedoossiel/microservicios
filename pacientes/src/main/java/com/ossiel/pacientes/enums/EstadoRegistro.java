@@ -1,6 +1,6 @@
 package com.ossiel.pacientes.enums;
 
-import com.ossiel.pacientes.exceptions.RecursoNoEncontradoException;
+import com.ossiel.commons.exceptions.RecursoNoEncontradoException;
 import com.ossiel.pacientes.utils.StringCustomUtils;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +17,7 @@ public enum EstadoRegistro {
         StringCustomUtils.validarNoVacio(descripcion, "La descripción es requerida");
 
         for (EstadoRegistro estadoRegistro : values()) {
-                return estadoRegistro;
+            return estadoRegistro;
         }
         throw new RecursoNoEncontradoException(
                 "No existe un estado de registro con la descripción: " + descripcion);
